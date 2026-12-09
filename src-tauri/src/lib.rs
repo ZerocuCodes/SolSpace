@@ -181,4 +181,36 @@ mod startup_tests {
             "SOL Wallet could not open its data folder and will close. Error type: Db."
         );
     }
+
+    // A command missing from build.rs or the capability is denied at runtime
+    // ("Command X not allowed by ACL"), which no other test sees.
+    #[test]
+    fn every_command_is_allowed() {
+        let lib = include_str!("lib.rs");
+        let build = include_str!("../build.rs");
+        let caps = include_str!("../capabilities/default.json");
+        let handler = lib
+            .split("generate_handler![")
+            .nth(1)
+            .and_then(|s| s.split("])").next())
+            .expect("handler list");
+        let mut count = 0;
+        for line in handler.lines() {
+            let Some(name) = line.trim().strip_prefix("commands::") else {
+                continue;
+            };
+            let name = name.trim_end_matches(',');
+            count += 1;
+            assert!(
+                build.contains(&format!("\"{name}\"")),
+                "{name} missing from build.rs COMMANDS"
+            );
+            let perm = format!("\"allow-{}\"", name.replace('_', "-"));
+            assert!(
+                caps.contains(&perm),
+                "{perm} missing from capabilities/default.json"
+            );
+        }
+        assert!(count > 40, "parsed only {count} commands");
+    }
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-prepare-swap"
+description = "Enables the prepare_swap command without any pre-configured scope."
+commands.allow = ["prepare_swap"]
+
+[[permission]]
+identifier = "deny-prepare-swap"
+description = "Denies the prepare_swap command without any pre-configured scope."
+commands.deny = ["prepare_swap"]

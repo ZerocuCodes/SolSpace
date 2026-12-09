@@ -36,6 +36,8 @@ const COMMANDS: &[&str] = &[
     "prepare_send",
     "confirm_send",
     "send_status",
+    "prepare_swap",
+    "confirm_swap",
     "list_contacts",
     "save_contact",
     "remove_contact",

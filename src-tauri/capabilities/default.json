@@ -40,6 +40,8 @@
     "allow-prepare-send",
     "allow-confirm-send",
     "allow-send-status",
+    "allow-prepare-swap",
+    "allow-confirm-swap",
     "allow-list-contacts",
     "allow-save-contact",
     "allow-remove-contact",

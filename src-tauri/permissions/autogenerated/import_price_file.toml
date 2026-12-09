@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-import-price-file"
+description = "Enables the import_price_file command without any pre-configured scope."
+commands.allow = ["import_price_file"]
+
+[[permission]]
+identifier = "deny-import-price-file"
+description = "Denies the import_price_file command without any pre-configured scope."
+commands.deny = ["import_price_file"]

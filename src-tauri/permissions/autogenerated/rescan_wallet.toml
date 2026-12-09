@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rescan-wallet"
+description = "Enables the rescan_wallet command without any pre-configured scope."
+commands.allow = ["rescan_wallet"]
+
+[[permission]]
+identifier = "deny-rescan-wallet"
+description = "Denies the rescan_wallet command without any pre-configured scope."
+commands.deny = ["rescan_wallet"]

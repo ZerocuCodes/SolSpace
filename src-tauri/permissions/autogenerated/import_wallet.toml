@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-import-wallet"
+description = "Enables the import_wallet command without any pre-configured scope."
+commands.allow = ["import_wallet"]
+
+[[permission]]
+identifier = "deny-import-wallet"
+description = "Denies the import_wallet command without any pre-configured scope."
+commands.deny = ["import_wallet"]

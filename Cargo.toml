@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/wallet-core", "src-tauri"]
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+
+# Argon2id (64 MiB, t=3) is very slow unoptimised; keep debug builds/tests usable.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

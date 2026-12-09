@@ -1,0 +1,183 @@
+/*
+ * Design tokens. Every color, space, radius and type size the UI uses comes
+ * from here; components never hard-code values.
+ *
+ * Theme: "high-gloss chrome".
+ * Dark only: black-metal gunmetal surfaces, silver chrome rims, a lacquered
+ * highlight + diagonal light streak on showcase surfaces, and the emblem
+ * gradient (cyan -> violet -> magenta) as a sparing accent with neon glow.
+ * Text colors are tuned so body text keeps >= 4.5:1 on every surface,
+ * including the gloss highlight band.
+ */
+:root {
+  color-scheme: dark;
+
+  /* ---- type */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-md: 0.875rem; /* 14, body */
+  --text-lg: 1rem; /* 16 */
+  --text-xl: 1.25rem; /* 20 */
+  --text-2xl: 1.5rem; /* 24, page titles */
+  --text-3xl: 2rem; /* 32, hero amounts */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---- space (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- shape */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  /* Focus: 2 px cyan outline with offset (outline, so it never fights glow box-shadows). */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* ---- layout */
+  --sidebar-width: 220px;
+  --topbar-height: 56px;
+  --content-max: 960px;
+
+  /* ---- motion */
+  --duration-fast: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- emblem palette (accents only) */
+  /* Channels let glows derive alpha variants: rgb(var(--emblem-cyan-rgb) / 0.28). */
+  --emblem-cyan-rgb: 34 211 238; /* #22d3ee */
+  --emblem-violet-rgb: 139 92 246; /* #8b5cf6 */
+  --emblem-magenta-rgb: 224 64 251; /* #e040fb */
+  --emblem-cyan: rgb(var(--emblem-cyan-rgb));
+  --emblem-violet: rgb(var(--emblem-violet-rgb));
+  --emblem-magenta: rgb(var(--emblem-magenta-rgb));
+  --emblem-violet-light: #a78bfa;
+  --emblem-stops: var(--emblem-cyan), var(--emblem-violet), var(--emblem-magenta);
+
+  /* ---- color: base metal */
+  --color-bg: #0b0b0e; /* solid fallback under --app-bg */
+  --color-surface: #17181c; /* flat gunmetal: dense areas (tables, totals) */
+  --color-surface-2: #24252b; /* raised flat: table header, word chips, hover */
+  --color-input: #0e0f12; /* form inputs: flat, no sheen */
+  --color-border: #34353c;
+  --color-border-strong: #4a4c54;
+  --color-text: #eef0f5;
+  --color-text-muted: #c3c6ce;
+  --color-text-faint: #9a9da6; /* never on gloss surfaces */
+  --color-on-accent: #08080a;
+  --color-on-chrome: #fff; /* text on chrome and gradient buttons, active nav */
+  --color-on-danger-strong: #fff;
+
+  --color-accent: var(--emblem-cyan);
+  --color-accent-hover: #67e8f9;
+  --color-accent-soft: #10303a;
+  --color-focus: var(--emblem-cyan);
+
+  /* ---- color: status (tuned for dark metal; never glow) */
+  --color-info: #67e8f9;
+  --color-info-soft: #0f2a31;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #2d2410;
+  --color-danger: #f87171;
+  --color-danger-hover: #fca5a5;
+  --color-danger-soft: #3a1517;
+  --color-danger-strong: #b91c1c; /* solid fill behind white text (MAINNET banner) */
+  --color-success: #4ade80;
+  --color-success-soft: #10291a;
+  --color-mainnet-text: #fb7185;
+  --color-mainnet-bg: #3c1c25;
+  --color-mainnet-border: rgb(251 113 133 / 0.45);
+
+  /* ---- gradients */
+  --gradient-emblem: linear-gradient(90deg, var(--emblem-stops));
+  --gradient-emblem-text: linear-gradient(
+    90deg,
+    var(--emblem-cyan),
+    var(--emblem-violet) 55%,
+    var(--emblem-magenta)
+  );
+  --gradient-emblem-rim: linear-gradient(120deg, var(--emblem-stops));
+  /* Primary button fill: emblem hues, deepened so white text keeps >= 4.5:1. */
+  --gradient-primary: linear-gradient(90deg, #0e7490, #6d28d9, #a21caf);
+
+  --app-bg: linear-gradient(160deg, #2a2b31 0%, #08080a 50%, #1b1c21 100%);
+  --sidebar-fill: linear-gradient(100deg, #2c2d34 0%, #0b0b0e 65%, #16171b 100%);
+  --surface-fill: linear-gradient(170deg, #2a2b31 0%, #111215 50%, #1d1e23 100%);
+
+  /* Chrome rims: light -> dark -> light silver, painted into a transparent border. */
+  --chrome-rim: linear-gradient(180deg, #b4b7bf, #3a3b42 35%, #7a7d86 70%, #26272d);
+  --chrome-rim-side: linear-gradient(180deg, #9ea1aa, #2a2b31 40%, #6c6f78 70%, #1c1d22);
+
+  /* Chrome secondary button: mirror split at the middle. */
+  --chrome-button: linear-gradient(180deg, #6b6e77 0%, #3a3c43 48%, #222329 52%, #33353c 100%);
+  --chrome-button-hover: linear-gradient(
+    180deg,
+    #767982 0%,
+    #43454c 48%,
+    #2a2b31 52%,
+    #3b3d44 100%
+  );
+
+  /* Gloss overlays (background layers, never pseudo-elements over text). */
+  --gloss-highlight: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.11) 0%,
+    rgb(255 255 255 / 0.035) 34%,
+    transparent 36%
+  );
+  --gloss-streak: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgb(255 255 255 / 0.07) 38%,
+    rgb(255 255 255 / 0.015) 46%,
+    transparent 55%
+  );
+  --sheen-primary: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.05));
+  --sheen-secondary: linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.05));
+  --no-layer: linear-gradient(transparent, transparent);
+
+  /* Active nav item: polished chrome pill. */
+  --chrome-nav-active: linear-gradient(180deg, #4a4b53, #1e1f24 55%, #2a2b31);
+  --nav-hover-bg: rgb(255 255 255 / 0.06);
+
+  /* ---- glow + depth */
+  --bevel-top: inset 0 1px 0 rgb(255 255 255 / 0.25);
+  --bevel-button: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  --bevel-button-hover: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  --bevel-button-soft: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  --bevel-nav-active: inset 3px 0 0 var(--emblem-violet-light), var(--bevel-button-soft);
+  --shadow-button: 0 2px 6px rgb(0 0 0 / 0.5);
+  --shadow-drop: 0 8px 22px rgb(0 0 0 / 0.55);
+  --glow-panel: 0 0 0 1px rgb(var(--emblem-cyan-rgb) / 0.18),
+    0 0 18px rgb(var(--emblem-cyan-rgb) / 0.28), 0 0 34px rgb(var(--emblem-violet-rgb) / 0.22);
+  --glow-hero: 0 0 0 1px rgb(var(--emblem-magenta-rgb) / 0.35),
+    0 0 26px rgb(var(--emblem-cyan-rgb) / 0.55), 0 0 52px rgb(var(--emblem-violet-rgb) / 0.55),
+    0 0 80px rgb(var(--emblem-magenta-rgb) / 0.3);
+  --glow-sidebar: 1px 0 0 rgb(var(--emblem-violet-rgb) / 0.6),
+    6px 0 22px rgb(var(--emblem-violet-rgb) / 0.35);
+  --glow-topline: 0 0 12px rgb(var(--emblem-violet-rgb) / 0.9),
+    0 0 24px rgb(var(--emblem-cyan-rgb) / 0.6);
+  /* Primary glow core is the deeper violet of the button fill (#7c3aed). */
+  --glow-primary-core-rgb: 124 58 237;
+  --glow-primary: 0 0 22px rgb(var(--glow-primary-core-rgb) / 0.75),
+    0 0 40px rgb(var(--emblem-cyan-rgb) / 0.35);
+  --glow-primary-hover: 0 0 26px rgb(var(--glow-primary-core-rgb) / 0.9),
+    0 0 48px rgb(var(--emblem-cyan-rgb) / 0.45);
+
+  --backdrop: rgb(0 0 0 / 0.7);
+}

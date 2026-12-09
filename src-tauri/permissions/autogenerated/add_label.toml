@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-add-label"
+description = "Enables the add_label command without any pre-configured scope."
+commands.allow = ["add_label"]
+
+[[permission]]
+identifier = "deny-add-label"
+description = "Denies the add_label command without any pre-configured scope."
+commands.deny = ["add_label"]

@@ -1,0 +1,92 @@
+{
+  "blockTime": 1794905571,
+  "meta": {
+    "computeUnitsConsumed": 300,
+    "costUnits": 1633,
+    "err": null,
+    "fee": 8000,
+    "innerInstructions": [],
+    "logMessages": [
+      "Program 11111111111111111111111111111111 invoke [1]",
+      "Program 11111111111111111111111111111111 success",
+      "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+      "Program ComputeBudget111111111111111111111111111111 success"
+    ],
+    "postBalances": [
+      34174554770122,
+      1258688689,
+      1,
+      1
+    ],
+    "postTokenBalances": [],
+    "preBalances": [
+      34175245385857,
+      568080954,
+      1,
+      1
+    ],
+    "preTokenBalances": [],
+    "rewards": [],
+    "status": {
+      "Ok": null
+    }
+  },
+  "slot": 470473592,
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        {
+          "pubkey": "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE",
+          "signer": true,
+          "source": "transaction",
+          "writable": true
+        },
+        {
+          "pubkey": "3HjXpBeynDK21YyD4fQETZsA9o3nrwSnFRxPk3aZF7yz",
+          "signer": false,
+          "source": "transaction",
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "source": "transaction",
+          "writable": false
+        },
+        {
+          "pubkey": "ComputeBudget111111111111111111111111111111",
+          "signer": false,
+          "source": "transaction",
+          "writable": false
+        }
+      ],
+      "instructions": [
+        {
+          "parsed": {
+            "info": {
+              "destination": "3HjXpBeynDK21YyD4fQETZsA9o3nrwSnFRxPk3aZF7yz",
+              "lamports": 690607735,
+              "source": "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7npE"
+            },
+            "type": "transfer"
+          },
+          "program": "system",
+          "programId": "11111111111111111111111111111111",
+          "stackHeight": 1
+        },
+        {
+          "accounts": [],
+          "data": "3Jv73z5Y9SRV",
+          "programId": "ComputeBudget111111111111111111111111111111",
+          "stackHeight": 1
+        }
+      ],
+      "recentBlockhash": "GaooHunKJ7qDvBhdFCoy5b8pdSoM3RrYQJfM2Pg6LSd9"
+    },
+    "signatures": [
+      "3MuKeZUAn9cBgkvryixRGg9bKY3KhAt7Da1jbLwVRTdKvkHTA6uzCcf8MvwCdd8sRszx6BeBC1e6riWWnMtWvbX3"
+    ]
+  },
+  "transactionIndex": 24,
+  "version": "legacy"
+}

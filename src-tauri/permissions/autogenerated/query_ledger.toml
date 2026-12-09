@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-query-ledger"
+description = "Enables the query_ledger command without any pre-configured scope."
+commands.allow = ["query_ledger"]
+
+[[permission]]
+identifier = "deny-query-ledger"
+description = "Denies the query_ledger command without any pre-configured scope."
+commands.deny = ["query_ledger"]

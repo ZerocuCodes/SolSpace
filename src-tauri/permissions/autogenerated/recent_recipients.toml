@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recent-recipients"
+description = "Enables the recent_recipients command without any pre-configured scope."
+commands.allow = ["recent_recipients"]
+
+[[permission]]
+identifier = "deny-recent-recipients"
+description = "Denies the recent_recipients command without any pre-configured scope."
+commands.deny = ["recent_recipients"]

@@ -1,0 +1,49 @@
+[package]
+name = "wallet-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+# solana-keypair 3.x (solana-signer 3) matches the solana-instruction 3 line used by
+# spl-token-2022-interface / compute-budget / system interfaces.
+solana-keypair = "3.1.2"
+# curve25519: Pubkey::is_on_curve and find_program_address (ATA derivation).
+solana-pubkey = { version = "4.4.0", features = ["curve25519"] }
+bip39 = { version = "3.0.0", default-features = false, features = ["std", "zeroize"] }
+hmac = { version = "0.13.0", features = ["zeroize"] }
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+sha2 = { version = "0.11.1", features = ["zeroize"] }
+zeroize = { version = "1.9.1", features = ["serde"] }
+getrandom = "0.4.3"
+# Vault encryption. Default features off so the crates don't pull their own RNG
+# plumbing; salt/nonce come from getrandom directly.
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+chacha20poly1305 = { version = "0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+serde_json = "1"
+# Private-key import (base58 secret keys). In-place decode/encode on fixed buffers.
+bs58 = "0.5.1"
+solana-hash = { version = "4.7.0", features = ["decode"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "query"] }
+tokio = { version = "1", features = ["time"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+csv = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+# Sending. All share solana-address 2.x (one Pubkey type) and
+# solana-instruction 3.5 (a re-export of 4.0, so one Instruction type).
+solana-instruction = "3.5"
+solana-message = "4.6"
+# wincode: Transaction serialization and signing.
+solana-transaction = { version = "4.3", features = ["wincode"] }
+wincode = "0.6"
+solana-system-interface = { version = "3.3.0", features = ["bincode"] }
+solana-compute-budget-interface = "3.1.0"
+base64 = "0.23"
+
+[dev-dependencies]
+mockito = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+hex = "0.4.3"
